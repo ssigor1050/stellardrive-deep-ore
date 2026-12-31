@@ -147,8 +147,8 @@ namespace DeepOre
             List<uint> items = Items();
             if (items.Count == 0) return "could not read the item list: " + (_itemProblem ?? "unknown reason");
 
-            PartSettings chest = PartLookup.ByAssetName("StorageChest");
-            if (chest == null) return "the game has no StorageChest to copy";
+            PartSettings chest = Chest();
+            if (chest == null) return "the game has no storage part to copy; " + Give(perItem);
 
             IShipStateWrite ship = NearestShip(out Vector3 fromShip, out string why);
             if (ship == null) return why;
@@ -179,13 +179,37 @@ namespace DeepOre
                 placed += Fill(ship, id, left, perItem);
             }
 
-            if (made == 0) return problem ?? "no chest could be placed";
+            if (made == 0)
+                return "no chest could be placed (" + (problem ?? "unknown reason") + "); " + Give(perItem);
 
             int leftOver = left.Count;
             string report = "built " + made + " chest" + (made == 1 ? string.Empty : "s") + " in front of you, "
                             + placed + " items in them";
             if (leftOver > 0) report += ", " + leftOver + " items did not fit";
             return report;
+        }
+
+        /// <summary>The game's own chest, or any part that holds items when a demo build leaves the chest out.</summary>
+        private static PartSettings Chest()
+        {
+            PartSettings named = PartLookup.ByAssetName("StorageChest");
+            if (named != null) return named;
+
+            try
+            {
+                foreach (PartSettings settings in Resources.FindObjectsOfTypeAll<PartSettings>())
+                {
+                    if (settings == null) continue;
+                    try
+                    {
+                        if (PartStateFactory.BuildDefaultState(settings) is IStoragePart storage && storage.SlotCount > 0)
+                            return settings;
+                    }
+                    catch { }
+                }
+            }
+            catch { }
+            return null;
         }
 
         /// <summary>Puts as much of the queue into one chest as fits, and leaves the rest for the next one.</summary>

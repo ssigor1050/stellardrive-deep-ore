@@ -1,0 +1,13 @@
+{
+  "id": "deep-ore",
+  "name": "Deep Ore",
+  "author": "ssigor1050",
+  "version": "0.2.1",
+  "description": "Rocks give ore instead of finished metal. Crush it, wash it, smelt it back into iron, copper, aluminium and glass, and melt the slag into more glass. Needs SDModKit.",
+  "thumbnail": "Thumbnail.png",
+  "images": [],
+  "needs": ["sdmodkit"],
+  "ai": "vibecoded",
+  "development": "active",
+  "tags": ["part", "logistics", "ore", "industry", "mining"]
+}

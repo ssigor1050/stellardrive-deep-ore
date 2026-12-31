@@ -35,7 +35,7 @@ namespace DeepOre
         internal static FieldInfo Item;
         internal static FieldInfo AmountMin;
         internal static FieldInfo AmountMax;
-        internal static PropertyInfo SettingsId;
+        internal static MemberInfo SettingsId;
 
         private static MethodInfo _findAll;
         private static MethodInfo _itemById;
@@ -72,7 +72,8 @@ namespace DeepOre
                     _problem = rate.Name + " has no item, amountMin and amountMax";
                     return false;
                 }
-                SettingsId = Item.FieldType.GetProperty("id", BindingFlags.Public | BindingFlags.Instance);
+                SettingsId = (MemberInfo)Item.FieldType.GetProperty("id", BindingFlags.Public | BindingFlags.Instance)
+                             ?? Item.FieldType.GetField("id", BindingFlags.Public | BindingFlags.Instance);
                 if (SettingsId == null) { _problem = "item settings have no id"; return false; }
 
                 _label = RockType.GetProperty("Label", BindingFlags.Public | BindingFlags.Instance);
@@ -169,7 +170,11 @@ namespace DeepOre
             {
                 object rate = DropRate.GetValue(rock);
                 object settings = rate == null ? null : Item.GetValue(rate);
-                return settings == null ? 0 : (uint)SettingsId.GetValue(settings);
+                if (settings == null) return 0;
+                object value = SettingsId is PropertyInfo property
+                    ? property.GetValue(settings)
+                    : ((FieldInfo)SettingsId).GetValue(settings);
+                return value == null ? 0 : Convert.ToUInt32(value);
             }
             catch { return 0; }
         }

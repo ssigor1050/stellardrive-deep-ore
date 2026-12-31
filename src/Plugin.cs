@@ -9,7 +9,7 @@ using SDModKit.Game;
 using SDModKit.UI;
 using UnityEngine;
 
-[assembly: MelonInfo(typeof(DeepOre.Plugin), "Deep Ore", "0.2.2", "ssigor1050", "https://github.com/ssigor1050/stellardrive-deep-ore")]
+[assembly: MelonInfo(typeof(DeepOre.Plugin), "Deep Ore", "0.2.3", "ssigor1050", "https://github.com/ssigor1050/stellardrive-deep-ore")]
 [assembly: MelonGame("CuriousOwlGames", "StellarDrive")]
 [assembly: MelonAdditionalDependencies("SDModKit")]
 

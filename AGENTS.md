@@ -33,7 +33,7 @@ A mesh child of a part model is named after its `.obj` file, so the animation is
 
 ## Test bench
 
-`src/TestBench.cs` is the testing aid behind the mod page buttons: it hands out every item, fills chests, and unlocks this mod's research. Two game paths it uses are not in the interfaces mods build against, so they go through reflection and must stay guarded: `TrackedShipServer.AddStatefulPart` (placing a part) and `ResearchNetworkedState.ServerMarkResearchAsDone` (unlocking a research node). Items are enumerated through `ItemCatalog.All` for the same reason. Nothing here may run when the mod is not the host.
+`src/TestBench.cs` is the testing aid behind the mod page buttons: it hands out every item, fills chests, and unlocks this mod's research. Two game paths it uses are not in the interfaces mods build against, so they go through reflection and must stay guarded: `TrackedShipServer.AddStatefulPart` (placing a part) and `ResearchNetworkedState.ServerMarkResearchAsDone` (unlocking a research node). Items are enumerated through `ItemCatalog.All` for the same reason. Item ids come back as `ushort`, not `uint`, so read them with `Convert.ToUInt32` and never with a `(uint)` cast. Nothing here may run when the mod is not the host.
 
 ## Rules
 

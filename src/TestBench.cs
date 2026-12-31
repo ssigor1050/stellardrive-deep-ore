@@ -32,29 +32,79 @@ namespace DeepOre
         public static List<uint> Items()
         {
             var ids = new List<uint>();
+            var seen = new HashSet<uint>();
             if (!_triedItems)
             {
                 _triedItems = true;
                 _allItems = typeof(ItemCatalog).GetProperty("All");
                 if (_allItems == null) _itemProblem = "ItemCatalog.All is missing";
             }
-            if (_allItems == null) return ids;
 
-            var seen = new HashSet<uint>();
-            var list = _allItems.GetValue(null) as IEnumerable;
-            if (list == null)
+            int listed = 0;
+            try
             {
-                _itemProblem = "ItemCatalog.All is empty";
-                return ids;
+                var list = _allItems == null ? null : _allItems.GetValue(null) as IEnumerable;
+                if (list != null) listed = Collect(list, ids, seen);
             }
-            foreach (object settings in list)
+            catch (Exception error)
             {
-                if (settings == null) continue;
-                PropertyInfo id = settings.GetType().GetProperty("id");
-                object value = id == null ? null : id.GetValue(settings);
-                if (value is uint number && number != 0 && seen.Add(number)) ids.Add(number);
+                _itemProblem = "the game's item list threw: " + error.Message;
             }
+
+            if (ids.Count == 0)
+            {
+                Type itemType = ItemType();
+                if (itemType == null)
+                {
+                    _itemProblem = _itemProblem ?? "the item type cannot be named";
+                    return ids;
+                }
+                try { Collect(Resources.FindObjectsOfTypeAll(itemType), ids, seen); }
+                catch (Exception error) { _itemProblem = "the game's items threw: " + error.Message; }
+            }
+
+            if (ids.Count == 0)
+                _itemProblem = _itemProblem ?? ("the game listed " + listed + " items and none had a usable id");
             return ids;
+        }
+
+        private static int Collect(IEnumerable source, List<uint> ids, HashSet<uint> seen)
+        {
+            int count = 0;
+            foreach (object settings in source)
+            {
+                count++;
+                if (settings == null) continue;
+                uint id = IdOf(settings);
+                if (id != 0 && seen.Add(id)) ids.Add(id);
+            }
+            return count;
+        }
+
+        /// <summary>The id sits behind whichever member the game chose, and is not always the width we expect.</summary>
+        private static uint IdOf(object settings)
+        {
+            try
+            {
+                Type type = settings.GetType();
+                object value = null;
+                PropertyInfo property = type.GetProperty("id", BindingFlags.Public | BindingFlags.Instance);
+                if (property != null) value = property.GetValue(settings);
+                else
+                {
+                    FieldInfo field = type.GetField("id", BindingFlags.Public | BindingFlags.Instance);
+                    if (field != null) value = field.GetValue(settings);
+                }
+                return value == null ? 0u : Convert.ToUInt32(value);
+            }
+            catch { return 0u; }
+        }
+
+        private static Type ItemType()
+        {
+            if (_allItems == null) return null;
+            Type list = _allItems.PropertyType;
+            return list.IsGenericType ? list.GetGenericArguments()[0] : null;
         }
 
         /// <summary>A chest per few items, each holding a stack of everything that fits.</summary>

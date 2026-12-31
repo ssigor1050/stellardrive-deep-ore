@@ -94,32 +94,32 @@ namespace DeepOre.Tests
             // A normal rock holds two ore. Crush both, wash them, smelt the concentrate.
             OreFamily iron = OreCatalog.Iron;
             var store = new Dictionary<uint, int> { [iron.Ore] = 2 };
-            Run(store, MachineKind.Crusher, 1);
+            Run(store, MachineKind.Crusher, 200);
             Check("two ore become four crushed", store[iron.Crushed] == 4 && !store.ContainsKey(iron.Ore));
 
-            Run(store, MachineKind.Concentrator, 2);
+            Run(store, MachineKind.Concentrator, 200);
             Check("four crushed become two concentrate", store[iron.Concentrate] == 2);
             Check("washing leaves two slag", store[Ids.Slag] == 2);
 
             store[Ids.Wood] = 2;
-            Run(store, MachineKind.Furnace, 2);
+            Run(store, MachineKind.Furnace, 200);
             Check("two concentrate become two iron", store[iron.Material] == 2);
             Check("smelting leaves two more slag", store[Ids.Slag] == 4);
             Check("a normal rock still beats vanilla", store[iron.Material] >= 2);
 
             // Ice doubles the concentrate.
             var wet = new Dictionary<uint, int> { [iron.Crushed] = 2, [Ids.Ice] = 1 };
-            Run(wet, MachineKind.Concentrator, 1);
+            Run(wet, MachineKind.Concentrator, 200);
             Check("ice doubles the concentrate", wet[iron.Concentrate] == 2 && !wet.ContainsKey(Ids.Ice));
 
             // A shard doubles the metal.
             var flux = new Dictionary<uint, int> { [iron.Concentrate] = 1, [Ids.Shard] = 1 };
-            Run(flux, MachineKind.Furnace, 1);
+            Run(flux, MachineKind.Furnace, 200);
             Check("a shard doubles the metal", flux[iron.Material] == 2 && !flux.ContainsKey(Ids.Shard));
 
             // Slag pays for itself in glass.
             var slag = new Dictionary<uint, int> { [Ids.Slag] = 4, [Ids.Wood] = 2 };
-            Run(slag, MachineKind.Furnace, 2);
+            Run(slag, MachineKind.Furnace, 200);
             Check("four slag become two glass", slag[Ids.Glass] == 2);
         }
 

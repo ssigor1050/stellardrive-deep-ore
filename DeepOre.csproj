@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <AssemblyName>DeepOre</AssemblyName>
+    <RootNamespace>DeepOre</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <Version>0.1.0</Version>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <DebugType>none</DebugType>
+    <GamePath Condition="'$(GamePath)'==''">C:\Program Files (x86)\Steam\steamapps\common\StellarDrive Demo</GamePath>
+    <Managed Condition="'$(Managed)'==''">$(GamePath)\StellarDrive_Data\Managed</Managed>
+    <MelonLoaderDir Condition="'$(MelonLoaderDir)'==''">$(GamePath)\MelonLoader\net35</MelonLoaderDir>
+    <SDModKitDll Condition="'$(SDModKitDll)'==''">$(GamePath)\Mods\SDModKit.dll</SDModKitDll>
+    <NoWarn>$(NoWarn);MSB3277;MSB3243</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="src\**\*.cs" />
+    <EmbeddedResource Include="content\**\*" LogicalName="DeepOre.%(Filename)%(Extension)" />
+    <Reference Include="$(Managed)\*.dll" Exclude="$(Managed)\System*.dll;$(Managed)\mscorlib.dll;$(Managed)\netstandard.dll;$(Managed)\Microsoft*.dll;$(Managed)\Mono.*.dll" Private="false" />
+    <Reference Include="$(MelonLoaderDir)\MelonLoader.dll" Private="false" />
+    <Reference Include="$(MelonLoaderDir)\0Harmony.dll" Private="false" />
+    <Reference Include="$(SDModKitDll)" Private="false" />
+  </ItemGroup>
+</Project>

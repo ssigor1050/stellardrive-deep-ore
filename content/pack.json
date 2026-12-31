@@ -1,0 +1,899 @@
+{
+  "id": "stellardrive.deepore",
+  "name": "Deep Ore",
+  "version": "0.1.0",
+  "items": [
+    {
+      "id": 27200,
+      "name": "Iron Ore",
+      "mass": 2,
+      "maxStack": 20,
+      "model": {
+        "meshes": [
+          {
+            "shape": "sphere",
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              0.28,
+              0.24,
+              0.28
+            ],
+            "color": [
+              0.55,
+              0.55,
+              0.58
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 27210,
+      "name": "Crushed Iron Ore",
+      "mass": 1,
+      "maxStack": 20,
+      "model": {
+        "meshes": [
+          {
+            "shape": "sphere",
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              0.3,
+              0.13,
+              0.3
+            ],
+            "color": [
+              0.605,
+              0.605,
+              0.638
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 27220,
+      "name": "Iron Concentrate",
+      "mass": 1,
+      "maxStack": 20,
+      "model": {
+        "meshes": [
+          {
+            "shape": "sphere",
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              0.22,
+              0.22,
+              0.22
+            ],
+            "color": [
+              0.688,
+              0.688,
+              0.725
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 27201,
+      "name": "Copper Ore",
+      "mass": 2,
+      "maxStack": 20,
+      "model": {
+        "meshes": [
+          {
+            "shape": "sphere",
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              0.28,
+              0.24,
+              0.28
+            ],
+            "color": [
+              0.72,
+              0.42,
+              0.22
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 27211,
+      "name": "Crushed Copper Ore",
+      "mass": 1,
+      "maxStack": 20,
+      "model": {
+        "meshes": [
+          {
+            "shape": "sphere",
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              0.3,
+              0.13,
+              0.3
+            ],
+            "color": [
+              0.792,
+              0.462,
+              0.242
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 27221,
+      "name": "Copper Concentrate",
+      "mass": 1,
+      "maxStack": 20,
+      "model": {
+        "meshes": [
+          {
+            "shape": "sphere",
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              0.22,
+              0.22,
+              0.22
+            ],
+            "color": [
+              0.9,
+              0.525,
+              0.275
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 27202,
+      "name": "Bauxite",
+      "mass": 2,
+      "maxStack": 20,
+      "model": {
+        "meshes": [
+          {
+            "shape": "sphere",
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              0.28,
+              0.24,
+              0.28
+            ],
+            "color": [
+              0.62,
+              0.45,
+              0.35
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 27212,
+      "name": "Crushed Bauxite",
+      "mass": 1,
+      "maxStack": 20,
+      "model": {
+        "meshes": [
+          {
+            "shape": "sphere",
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              0.3,
+              0.13,
+              0.3
+            ],
+            "color": [
+              0.682,
+              0.495,
+              0.385
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 27222,
+      "name": "Alumina",
+      "mass": 1,
+      "maxStack": 20,
+      "model": {
+        "meshes": [
+          {
+            "shape": "sphere",
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              0.22,
+              0.22,
+              0.22
+            ],
+            "color": [
+              0.775,
+              0.562,
+              0.438
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 27203,
+      "name": "Quartz",
+      "mass": 2,
+      "maxStack": 20,
+      "model": {
+        "meshes": [
+          {
+            "shape": "sphere",
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              0.28,
+              0.24,
+              0.28
+            ],
+            "color": [
+              0.85,
+              0.86,
+              0.9
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 27213,
+      "name": "Crushed Quartz",
+      "mass": 1,
+      "maxStack": 20,
+      "model": {
+        "meshes": [
+          {
+            "shape": "sphere",
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              0.3,
+              0.13,
+              0.3
+            ],
+            "color": [
+              0.935,
+              0.946,
+              0.99
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 27223,
+      "name": "Silica",
+      "mass": 1,
+      "maxStack": 20,
+      "model": {
+        "meshes": [
+          {
+            "shape": "sphere",
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              0.22,
+              0.22,
+              0.22
+            ],
+            "color": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 27230,
+      "name": "Slag",
+      "mass": 1,
+      "maxStack": 20,
+      "model": {
+        "meshes": [
+          {
+            "shape": "sphere",
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              0.26,
+              0.18,
+              0.26
+            ],
+            "color": [
+              0.32,
+              0.3,
+              0.28
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "parts": [
+    {
+      "id": 27250,
+      "asset": "DOCrusher",
+      "label": "Crusher",
+      "description": "Turns ore into crushed ore. Put it next to a chest, drop ore in the chest, and it works on its own. Crushed ore is twice the amount, so the concentrator has something to wash.",
+      "donor": "StorageChest",
+      "state": "StorageState",
+      "menu": "config",
+      "buildTab": "Factory",
+      "buildRow": 0,
+      "mass": 90,
+      "snapping": "PreciseOnAny",
+      "bounds": {
+        "center": [
+          0,
+          0.5,
+          0
+        ],
+        "size": [
+          1.0,
+          1.0,
+          0.9
+        ]
+      },
+      "visual": {
+        "clearDonor": true,
+        "fitInteraction": true,
+        "meshes": [
+          {
+            "shape": "cube",
+            "position": [
+              0,
+              0.4,
+              0
+            ],
+            "scale": [
+              0.9,
+              0.8,
+              0.8
+            ],
+            "color": [
+              0.3,
+              0.3,
+              0.32
+            ]
+          },
+          {
+            "shape": "cylinder",
+            "position": [
+              0,
+              0.85,
+              0
+            ],
+            "scale": [
+              0.5,
+              0.12,
+              0.5
+            ],
+            "color": [
+              0.62,
+              0.62,
+              0.64
+            ],
+            "rotation": [
+              0,
+              0,
+              90
+            ]
+          },
+          {
+            "shape": "cube",
+            "position": [
+              0,
+              0.98,
+              0
+            ],
+            "scale": [
+              0.5,
+              0.2,
+              0.5
+            ],
+            "color": [
+              0.86,
+              0.86,
+              0.86
+            ]
+          },
+          {
+            "shape": "cube",
+            "position": [
+              0,
+              0.4,
+              0.41
+            ],
+            "scale": [
+              0.7,
+              0.12,
+              0.02
+            ],
+            "color": [
+              1.0,
+              0.54,
+              0.24
+            ]
+          }
+        ]
+      },
+      "cost": {
+        "110": 30,
+        "103": 5
+      },
+      "behaviour": "do_crusher"
+    },
+    {
+      "id": 27251,
+      "asset": "DOConcentrator",
+      "label": "Concentrator",
+      "description": "Washes crushed ore into concentrate and leaves slag behind. Two crushed ore make one concentrate, or two if you also give it ice. Put a chest next to it.",
+      "donor": "StorageChest",
+      "state": "StorageState",
+      "menu": "config",
+      "buildTab": "Factory",
+      "buildRow": 1,
+      "mass": 120,
+      "snapping": "PreciseOnAny",
+      "bounds": {
+        "center": [
+          0,
+          0.55,
+          0
+        ],
+        "size": [
+          1.0,
+          1.1,
+          0.9
+        ]
+      },
+      "visual": {
+        "clearDonor": true,
+        "fitInteraction": true,
+        "meshes": [
+          {
+            "shape": "cube",
+            "position": [
+              0,
+              0.15,
+              0
+            ],
+            "scale": [
+              0.9,
+              0.3,
+              0.8
+            ],
+            "color": [
+              0.3,
+              0.3,
+              0.32
+            ]
+          },
+          {
+            "shape": "cylinder",
+            "position": [
+              0,
+              0.7,
+              0
+            ],
+            "scale": [
+              0.6,
+              0.25,
+              0.6
+            ],
+            "color": [
+              0.86,
+              0.86,
+              0.86
+            ]
+          },
+          {
+            "shape": "cylinder",
+            "position": [
+              0,
+              0.55,
+              0
+            ],
+            "scale": [
+              0.62,
+              0.04,
+              0.62
+            ],
+            "color": [
+              1.0,
+              0.54,
+              0.24
+            ]
+          },
+          {
+            "shape": "cylinder",
+            "position": [
+              0.38,
+              0.5,
+              0
+            ],
+            "scale": [
+              0.07,
+              0.22,
+              0.07
+            ],
+            "color": [
+              0.62,
+              0.62,
+              0.64
+            ]
+          }
+        ]
+      },
+      "cost": {
+        "101": 30,
+        "102": 10,
+        "112": 10
+      },
+      "behaviour": "do_concentrator"
+    },
+    {
+      "id": 27252,
+      "asset": "DOFurnace",
+      "label": "Furnace",
+      "description": "Smelts concentrate back into metal. One concentrate and one wood make one metal; add a shard instead of wood and you get two. Also melts slag into glass. Put a chest next to it.",
+      "donor": "StorageChest",
+      "state": "StorageState",
+      "menu": "config",
+      "buildTab": "Factory",
+      "buildRow": 2,
+      "mass": 110,
+      "snapping": "PreciseOnAny",
+      "bounds": {
+        "center": [
+          0,
+          0.55,
+          0
+        ],
+        "size": [
+          1.0,
+          1.1,
+          0.9
+        ]
+      },
+      "visual": {
+        "clearDonor": true,
+        "fitInteraction": true,
+        "meshes": [
+          {
+            "shape": "cube",
+            "position": [
+              0,
+              0.45,
+              0
+            ],
+            "scale": [
+              0.9,
+              0.9,
+              0.8
+            ],
+            "color": [
+              0.3,
+              0.3,
+              0.32
+            ]
+          },
+          {
+            "shape": "cylinder",
+            "position": [
+              0.25,
+              1.05,
+              0
+            ],
+            "scale": [
+              0.15,
+              0.15,
+              0.15
+            ],
+            "color": [
+              0.62,
+              0.62,
+              0.64
+            ]
+          },
+          {
+            "shape": "cube",
+            "position": [
+              0,
+              0.3,
+              0.41
+            ],
+            "scale": [
+              0.4,
+              0.25,
+              0.03
+            ],
+            "color": [
+              1.0,
+              0.54,
+              0.24
+            ]
+          },
+          {
+            "shape": "cube",
+            "position": [
+              0,
+              0.3,
+              0.4
+            ],
+            "scale": [
+              0.55,
+              0.4,
+              0.02
+            ],
+            "color": [
+              0.86,
+              0.86,
+              0.86
+            ]
+          },
+          {
+            "shape": "cube",
+            "position": [
+              0,
+              0.85,
+              0.41
+            ],
+            "scale": [
+              0.6,
+              0.1,
+              0.02
+            ],
+            "color": [
+              1.0,
+              0.89,
+              0.25
+            ]
+          }
+        ]
+      },
+      "cost": {
+        "110": 25,
+        "102": 15
+      },
+      "behaviour": "do_furnace"
+    },
+    {
+      "id": 27253,
+      "asset": "DOProspector",
+      "label": "Prospector",
+      "description": "Looks at the rocks within 80 m and says what each one holds and how far away it is. Rich rocks show in orange. Needs no chest and no research past Geology.",
+      "donor": "StorageChest",
+      "state": "StorageState",
+      "menu": "config",
+      "buildTab": "Automation",
+      "buildRow": 2,
+      "mass": 30,
+      "snapping": "PreciseOnAny",
+      "bounds": {
+        "center": [
+          0,
+          0.4,
+          0
+        ],
+        "size": [
+          0.6,
+          0.8,
+          0.6
+        ]
+      },
+      "visual": {
+        "clearDonor": true,
+        "fitInteraction": true,
+        "meshes": [
+          {
+            "shape": "cube",
+            "position": [
+              0,
+              0.12,
+              0
+            ],
+            "scale": [
+              0.5,
+              0.24,
+              0.5
+            ],
+            "color": [
+              0.3,
+              0.3,
+              0.32
+            ]
+          },
+          {
+            "shape": "cylinder",
+            "position": [
+              0,
+              0.42,
+              0
+            ],
+            "scale": [
+              0.05,
+              0.2,
+              0.05
+            ],
+            "color": [
+              0.62,
+              0.62,
+              0.64
+            ]
+          },
+          {
+            "shape": "sphere",
+            "position": [
+              0,
+              0.62,
+              0
+            ],
+            "scale": [
+              0.34,
+              0.12,
+              0.34
+            ],
+            "color": [
+              0.86,
+              0.86,
+              0.86
+            ]
+          },
+          {
+            "shape": "sphere",
+            "position": [
+              0,
+              0.72,
+              0
+            ],
+            "scale": [
+              0.08,
+              0.08,
+              0.08
+            ],
+            "color": [
+              1.0,
+              0.54,
+              0.24
+            ]
+          }
+        ]
+      },
+      "cost": {
+        "110": 20,
+        "103": 5
+      },
+      "behaviour": "do_prospector"
+    }
+  ],
+  "research": [
+    {
+      "id": 27261,
+      "name": "Crushing",
+      "position": [
+        7,
+        0
+      ],
+      "requires": [],
+      "parts": [
+        "DOCrusher"
+      ],
+      "cost": {
+        "110": 30,
+        "103": 5
+      }
+    },
+    {
+      "id": 27263,
+      "name": "Smelting",
+      "position": [
+        7,
+        1
+      ],
+      "requires": [
+        27261
+      ],
+      "parts": [
+        "DOFurnace"
+      ],
+      "cost": {
+        "110": 25,
+        "102": 15
+      }
+    },
+    {
+      "id": 27262,
+      "name": "Concentration",
+      "position": [
+        7,
+        2
+      ],
+      "requires": [
+        27263
+      ],
+      "parts": [
+        "DOConcentrator"
+      ],
+      "cost": {
+        "101": 30,
+        "102": 10
+      }
+    },
+    {
+      "id": 27260,
+      "name": "Geology",
+      "position": [
+        8,
+        0
+      ],
+      "requires": [],
+      "parts": [
+        "DOProspector"
+      ],
+      "cost": {
+        "110": 20,
+        "103": 5
+      }
+    }
+  ]
+}

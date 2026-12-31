@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <AssemblyName>DeepOre.Tests</AssemblyName>
+    <RootNamespace>DeepOre.Tests</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="*.cs" />
+    <Compile Include="../src/Ids.cs" />
+    <Compile Include="../src/OreCatalog.cs" />
+    <Compile Include="../src/Richness.cs" />
+    <Compile Include="../src/Recipes.cs" />
+  </ItemGroup>
+</Project>

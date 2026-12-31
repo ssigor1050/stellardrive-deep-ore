@@ -65,6 +65,8 @@ Every player in a multiplayer game needs the same version, and the host needs th
 
 ## Reporting a problem
 
+`powershell -ExecutionPolicy Bypass -File tools\test-cycle.ps1` does one whole cycle: removes duplicate DLLs, installs the mod, starts the game and prints every Deep Ore line, including the Test bench answer, while you load a world.
+
 `powershell -ExecutionPolicy Bypass -File tools/log.ps1` writes one file to your desktop with the MelonLoader log, the mods in the folder and the Deep Ore version that was actually loaded. Pass `-Game "D:\...\StellarDrive Demo"` if the game lives elsewhere.
 
 ## Test bench

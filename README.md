@@ -63,6 +63,10 @@ The first two cost only wood, glass and shard, so the chain can start before you
 
 Every player in a multiplayer game needs the same version, and the host needs the mod.
 
+## Reporting a problem
+
+`powershell -ExecutionPolicy Bypass -File tools/log.ps1` writes one file to your desktop with the MelonLoader log, the mods in the folder and the Deep Ore version that was actually loaded. Pass `-Game "D:\...\StellarDrive Demo"` if the game lives elsewhere.
+
 ## Test bench
 
 The mod page has a **Test bench** section, for a world you only want to test in:

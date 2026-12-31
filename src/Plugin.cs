@@ -9,7 +9,7 @@ using SDModKit.Game;
 using SDModKit.UI;
 using UnityEngine;
 
-[assembly: MelonInfo(typeof(DeepOre.Plugin), "Deep Ore", "0.2.0", "ssigor1050", "https://github.com/ssigor1050/stellardrive-deep-ore")]
+[assembly: MelonInfo(typeof(DeepOre.Plugin), "Deep Ore", "0.2.1", "ssigor1050", "https://github.com/ssigor1050/stellardrive-deep-ore")]
 [assembly: MelonGame("CuriousOwlGames", "StellarDrive")]
 [assembly: MelonAdditionalDependencies("SDModKit")]
 
@@ -59,6 +59,9 @@ namespace DeepOre
     {
         private ConfigEntry<bool> _oreDrops;
         private ConfigEntry<bool> _verbose;
+        private ConfigEntry<int> _testItems;
+        private ConfigEntry<bool> _testOnLoad;
+        private float _testWait;
         private float _nextScan;
 
         public override string Id => Plugin.Guid;
@@ -69,6 +72,8 @@ namespace DeepOre
         {
             _oreDrops = Config.Bind("World", "OreDrops", true, "Rocks give ore instead of finished metal.");
             _verbose = Config.Bind("Diagnostics", "VerboseLog", false, "Write what the mod does to the rocks into the log.");
+            _testItems = Config.Bind("Testing", "ItemsPerKind", 10, "How many of each item the test bench puts in a chest or a pocket.");
+            _testOnLoad = Config.Bind("Testing", "ChestsOnLoad", true, "Build the test chests by themselves a few seconds after a world loads. A ship that already has chests is left alone.");
             AddPage("Deep Ore", Draw);
         }
 
@@ -77,10 +82,21 @@ namespace DeepOre
             Machine.Forget();
             RockDrops.Forget();
             _nextScan = 0f;
+            _testWait = _testOnLoad.Value ? 6f : 0f;
         }
 
         public override void OnUpdate()
         {
+            if (_testWait > 0f)
+            {
+                _testWait -= Time.unscaledDeltaTime;
+                if (_testWait <= 0f)
+                {
+                    try { TestBench.ChestsOnce(_testItems.Value); }
+                    catch (Exception error) { Plugin.Log.Error("The test bench failed: " + error); }
+                    Plugin.Log.Msg("Test bench: " + TestBench.Report);
+                }
+            }
             if (!_oreDrops.Value) return;
             if (!GameRefs.IsServer) return;
             if (Time.unscaledTime < _nextScan) return;
@@ -123,6 +139,22 @@ namespace DeepOre
                 {
                     ModUi.Label(Slots.Ready ? "working" : "broken: " + Slots.Problem);
                 });
+            });
+            ModUi.Section("Test bench", delegate
+            {
+                ModUi.Row("Chests", delegate
+                {
+                    if (ModUi.Button("Build and fill", 150f)) TestBench.Chests(_testItems.Value);
+                });
+                ModUi.Row("Research", delegate
+                {
+                    if (ModUi.Button("Unlock all", 150f)) TestBench.Unlock();
+                });
+                ModUi.Row("Pockets", delegate
+                {
+                    if (ModUi.Button("Give everything", 150f)) TestBench.Pockets(_testItems.Value);
+                });
+                ModUi.Note(TestBench.Report);
             });
             ModUi.Section("Chain", delegate
             {

@@ -31,6 +31,10 @@ dotnet run -c Release --project tests
 
 A mesh child of a part model is named after its `.obj` file, so the animation is chosen by name: `do_spin_x_`, `do_spin_y_`, `do_spin_z_` turn (the axis is in the name), `do_fire_` adds a flickering light, `do_lamp_` a pulsing one. `Models.Dress()` adds the component to the template; the game calls `SetContext` on each placed copy, and the piece reads the part's storage state to know when it is busy. Renaming a mesh means renaming it in `tools/meshgen.py`, `tools/pack.py`, `tools/preview.py` and `src/ModelList.cs` stays as is unless the part itself changes.
 
+## Test bench
+
+`src/TestBench.cs` is the testing aid behind the mod page buttons: it hands out every item, fills chests, and unlocks this mod's research. Two game paths it uses are not in the interfaces mods build against, so they go through reflection and must stay guarded: `TrackedShipServer.AddStatefulPart` (placing a part) and `ResearchNetworkedState.ServerMarkResearchAsDone` (unlocking a research node). Items are enumerated through `ItemCatalog.All` for the same reason. Nothing here may run when the mod is not the host.
+
 ## Rules
 
 - Anything that reaches into `Planets.*` or `Items.*` goes through reflection with a guard, and must leave the game untouched when it fails.

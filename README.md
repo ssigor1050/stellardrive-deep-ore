@@ -63,6 +63,18 @@ The first two cost only wood, glass and shard, so the chain can start before you
 
 Every player in a multiplayer game needs the same version, and the host needs the mod.
 
+## Test bench
+
+The mod page has a **Test bench** section, for a world you only want to test in:
+
+- **Chests → Build and fill** builds a wall of storage chests in front of you on the nearest ship and fills them with a stack of every item the game has.
+- **Research → Unlock all** marks this mod's research as done, so every machine can be built at once.
+- **Pockets → Give everything** puts every item in your inventory instead, for a place with no ship to build on.
+
+On a hosted game only the host can use it, and the answer is written under the buttons, so nothing happens silently.
+
+`Testing / ChestsOnLoad` does the chests by itself a few seconds after a world loads, once per ship: a ship that already carries six or more chests is left alone. `Testing / ItemsPerKind` decides how many of each item go into a chest.
+
 ## Settings
 
 The mod page in the SDModKit menu shows what it did to the rocks, what it left alone, and the full recipe list. An extractor's own page shows its mark, its reach, its speed, and which ore it cannot bite yet.

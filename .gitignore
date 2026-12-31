@@ -4,3 +4,6 @@ obj/
 .vs/
 tests/bin/
 tests/obj/
+
+# a save a player drops here for testing
+world.json

@@ -1,0 +1,313 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Reflection;
+using SDModKit.Game;
+using Ships.Interface.Model.Parts;
+using Ships.Interface.Model.Parts.StateTypes;
+using Ships.Interface.Model.Placement;
+using Ships.Interface.Model.State;
+using Ships.Interface.Services;
+using Ships.Interface.Settings;
+using UnityEngine;
+
+namespace DeepOre
+{
+    /// <summary>
+    /// Puts everything the game has within reach, so testing a recipe does not start with an hour of mining.
+    /// Only the host can use it, and it says plainly what it could not do instead of guessing.
+    /// </summary>
+    internal static class TestBench
+    {
+        /// <summary>How many chests one press may add, so a mistake cannot bury the ship.</summary>
+        private const int MostChests = 24;
+
+        public static string Report { get; private set; } = "not used yet";
+
+        private static PropertyInfo _allItems;
+        private static bool _triedItems;
+        private static string _itemProblem;
+
+        /// <summary>Every item the game has, by id. Read by name because the item type lives in another assembly.</summary>
+        public static List<uint> Items()
+        {
+            var ids = new List<uint>();
+            if (!_triedItems)
+            {
+                _triedItems = true;
+                _allItems = typeof(ItemCatalog).GetProperty("All");
+                if (_allItems == null) _itemProblem = "ItemCatalog.All is missing";
+            }
+            if (_allItems == null) return ids;
+
+            var seen = new HashSet<uint>();
+            var list = _allItems.GetValue(null) as IEnumerable;
+            if (list == null)
+            {
+                _itemProblem = "ItemCatalog.All is empty";
+                return ids;
+            }
+            foreach (object settings in list)
+            {
+                if (settings == null) continue;
+                PropertyInfo id = settings.GetType().GetProperty("id");
+                object value = id == null ? null : id.GetValue(settings);
+                if (value is uint number && number != 0 && seen.Add(number)) ids.Add(number);
+            }
+            return ids;
+        }
+
+        /// <summary>A chest per few items, each holding a stack of everything that fits.</summary>
+        public static void Chests(int perItem)
+        {
+            Report = Build(perItem, false);
+        }
+
+        /// <summary>The same, but a ship that already carries test chests is left alone, so reloading a world does not bury it.</summary>
+        public static void ChestsOnce(int perItem)
+        {
+            Report = Build(perItem, true);
+        }
+
+        /// <summary>Everything into the player's pockets, for a world with no ship to put chests on.</summary>
+        public static void Pockets(int perItem)
+        {
+            Report = Give(perItem);
+        }
+
+        /// <summary>Marks this mod's research as done, so every machine can be built on the first day of a test world.</summary>
+        public static void Unlock()
+        {
+            Report = UnlockInner();
+        }
+
+        private static string UnlockInner()
+        {
+            if (!GameRefs.IsServer) return "only the host can unlock research";
+
+            Type type = FindType("Research.Interface.Model.ResearchNetworkedState") ?? FindType("ResearchNetworkedState");
+            if (type == null) return "the game's research state is not reachable";
+
+            object state = null;
+            try { state = UnityEngine.Object.FindFirstObjectByType(type); }
+            catch { state = null; }
+            if (state == null) return "no world is loaded yet";
+
+            MethodInfo done = type.GetMethod("ServerMarkResearchAsDone");
+            MethodInfo known = type.GetMethod("IsResearched");
+            if (done == null || known == null) return "the research state has no unlock method";
+
+            ushort[] nodes =
+            {
+                Ids.GeologyResearch, Ids.CrushingResearch, Ids.SmeltingResearch, Ids.ConcentrationResearch,
+                Ids.ExtractionResearch, Ids.FluxResearch, Ids.SlagResearch, Ids.ProspectingResearch
+            };
+
+            int opened = 0, already = 0;
+            foreach (ushort node in nodes)
+            {
+                try
+                {
+                    if ((bool)known.Invoke(state, new object[] { node })) { already++; continue; }
+                    done.Invoke(state, new object[] { node });
+                    opened++;
+                }
+                catch (Exception error)
+                {
+                    return "unlocking research failed: " + (error.InnerException ?? error).Message;
+                }
+            }
+            return "opened " + opened + " research nodes" + (already > 0 ? ", " + already + " were already open" : string.Empty);
+        }
+
+        private static string Give(int perItem)
+        {
+            if (!GameRefs.IsServer) return "only the host can hand out items";
+            if (perItem <= 0) perItem = 1;
+            List<uint> items = Items();
+            if (items.Count == 0) return "could not read the item list: " + (_itemProblem ?? "unknown reason");
+
+            int given = 0;
+            string first = null;
+            foreach (uint item in items)
+            {
+                int count = Mathf.Min(perItem, ItemMove.MaxStack(item));
+                if (PlayerAccess.TryGive(item, count, out string error)) given++;
+                else if (first == null) first = ItemCatalog.NameOf(item) + ": " + error;
+            }
+            return "put " + given + " of " + items.Count + " items in your pockets"
+                   + (first == null ? string.Empty : ", first refusal was " + first);
+        }
+
+        private static string Build(int perItem, bool onlyIfEmpty)
+        {
+            if (!GameRefs.IsServer) return "only the host can build the test chests";
+            if (perItem <= 0) perItem = 1;
+
+            List<uint> items = Items();
+            if (items.Count == 0) return "could not read the item list: " + (_itemProblem ?? "unknown reason");
+
+            PartSettings chest = PartLookup.ByAssetName("StorageChest");
+            if (chest == null) return "the game has no StorageChest to copy";
+
+            IShipStateWrite ship = NearestShip(out Vector3 fromShip, out string why);
+            if (ship == null) return why;
+
+            if (onlyIfEmpty)
+            {
+                int stocked = 0;
+                try { foreach (StatefulPart part in ship.GetAllStatefulParts<IStoragePart>()) stocked++; }
+                catch { stocked = 0; }
+                if (stocked >= 6) return "this ship already has " + stocked + " chests, so nothing was built";
+            }
+
+            Vector3 player = Quaternion.Inverse(ship.Rotation) * fromShip;
+            Vector3 forward = InFront(ship);
+            Vector3 right = Vector3.Cross(Vector3.up, forward);
+            if (right.sqrMagnitude < 0.01f) right = Vector3.right;
+            right.Normalize();
+
+            var left = new Queue<uint>(items);
+            int made = 0, placed = 0;
+            string problem = null;
+            while (left.Count > 0 && made < MostChests)
+            {
+                Vector3 at = player + forward * (1.4f + (made / 3) * 0.8f) + right * ((made % 3 - 1) * 0.8f);
+                ushort id = Spawn(ship, chest, at, out problem);
+                if (id == 0) break;
+                made++;
+                placed += Fill(ship, id, left, perItem);
+            }
+
+            if (made == 0) return problem ?? "no chest could be placed";
+
+            int leftOver = left.Count;
+            string report = "built " + made + " chest" + (made == 1 ? string.Empty : "s") + " in front of you, "
+                            + placed + " items in them";
+            if (leftOver > 0) report += ", " + leftOver + " items did not fit";
+            return report;
+        }
+
+        /// <summary>Puts as much of the queue into one chest as fits, and leaves the rest for the next one.</summary>
+        private static int Fill(IShipStateWrite ship, ushort chest, Queue<uint> left, int perItem)
+        {
+            int placed = 0;
+            int rounds = left.Count;
+            for (int i = 0; i < rounds; i++)
+            {
+                uint item = left.Dequeue();
+                int want = Mathf.Min(perItem, ItemMove.MaxStack(item));
+                if (want <= 0) continue;
+                int added = Slots.Add(ship, chest, item, want);
+                placed += added;
+                if (added < want) left.Enqueue(item);
+            }
+            return placed;
+        }
+
+        private static ushort Spawn(IShipStateWrite ship, PartSettings settings, Vector3 coord, out string problem)
+        {
+            problem = null;
+            MethodInfo add = ship.GetType().GetMethod("AddStatefulPart",
+                new[] { typeof(PartSettings), typeof(IPartPlacement) });
+            if (add == null)
+            {
+                problem = "the game does not let mods place parts (" + ship.GetType().Name + " has no AddStatefulPart)";
+                return 0;
+            }
+            try
+            {
+                var placement = new FloatingPartPlacement(coord, PartOrientation.Forward, PartOrientation.Up);
+                return (ushort)add.Invoke(ship, new object[] { settings, placement });
+            }
+            catch (Exception error)
+            {
+                problem = "placing a chest failed: " + (error.InnerException ?? error).Message;
+                return 0;
+            }
+        }
+
+        /// <summary>The ship closest to the player, which is the one the chests are built on.</summary>
+        private static IShipStateWrite NearestShip(out Vector3 fromShip, out string why)
+        {
+            fromShip = Vector3.zero;
+            why = null;
+            if (!PlayerAccess.TryGetLocalSpace(out uint spaceId, out Vector3 player))
+            {
+                why = "the player is not in a place with ships";
+                return null;
+            }
+
+            IShipsServerProvider provider = Provider();
+            if (provider == null)
+            {
+                why = "the game's ship list is not reachable";
+                return null;
+            }
+
+            IShipStateWrite best = null;
+            float nearest = float.MaxValue;
+            try
+            {
+                foreach (IShipStateWrite ship in provider.GetAllShipsWriteInSpace(spaceId))
+                {
+                    if (ship == null) continue;
+                    float distance = (ship.Position - player).sqrMagnitude;
+                    if (distance >= nearest) continue;
+                    nearest = distance;
+                    best = ship;
+                }
+            }
+            catch (Exception error)
+            {
+                why = "could not list the ships: " + error.Message;
+                return null;
+            }
+
+            if (best == null)
+            {
+                why = "no ship is in this place, so there is nothing to build chests on";
+                return null;
+            }
+            if (nearest > 100f * 100f)
+            {
+                why = "the nearest ship is " + Mathf.RoundToInt(Mathf.Sqrt(nearest)) + " m away, too far to build next to you";
+                return null;
+            }
+
+            fromShip = player - best.Position;
+            return best;
+        }
+
+        private static IShipsServerProvider Provider()
+        {
+            IShipsServerProvider direct = GameRefs.Service<IShipsServerProvider>();
+            if (direct != null) return direct;
+
+            Type type = FindType("Ships.ShipsServerTracker");
+            if (type == null) return null;
+            try { return UnityEngine.Object.FindFirstObjectByType(type) as IShipsServerProvider; }
+            catch { return null; }
+        }
+
+        private static Type FindType(string name)
+        {
+            foreach (Assembly assembly in AppDomain.CurrentDomain.GetAssemblies())
+            {
+                Type type = assembly.GetType(name, false);
+                if (type != null) return type;
+            }
+            return null;
+        }
+
+        /// <summary>Which way to lay the row, so the chests stand in front of the player rather than behind them.</summary>
+        private static Vector3 InFront(IShipStateWrite ship)
+        {
+            Camera camera = GameRefs.PlayerCamera;
+            if (camera == null) return Vector3.forward;
+            Vector3 look = Quaternion.Inverse(ship.Rotation) * camera.transform.forward;
+            look.y = 0f;
+            return look.sqrMagnitude < 0.01f ? Vector3.forward : look.normalized;
+        }
+    }
+}

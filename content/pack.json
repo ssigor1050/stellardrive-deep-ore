@@ -11,16 +11,16 @@
       "model": {
         "meshes": [
           {
-            "shape": "sphere",
+            "resource": "do_ore_a.obj",
             "position": [
               0,
               0,
               0
             ],
             "scale": [
-              0.28,
-              0.24,
-              0.28
+              1,
+              1,
+              1
             ],
             "color": [
               0.55,
@@ -39,16 +39,16 @@
       "model": {
         "meshes": [
           {
-            "shape": "sphere",
+            "resource": "do_crushed.obj",
             "position": [
               0,
               0,
               0
             ],
             "scale": [
-              0.3,
-              0.13,
-              0.3
+              1,
+              1,
+              1
             ],
             "color": [
               0.605,
@@ -67,16 +67,16 @@
       "model": {
         "meshes": [
           {
-            "shape": "sphere",
+            "resource": "do_pellet.obj",
             "position": [
               0,
               0,
               0
             ],
             "scale": [
-              0.22,
-              0.22,
-              0.22
+              1,
+              1,
+              1
             ],
             "color": [
               0.688,
@@ -95,16 +95,16 @@
       "model": {
         "meshes": [
           {
-            "shape": "sphere",
+            "resource": "do_ore_b.obj",
             "position": [
               0,
               0,
               0
             ],
             "scale": [
-              0.28,
-              0.24,
-              0.28
+              1,
+              1,
+              1
             ],
             "color": [
               0.72,
@@ -123,16 +123,16 @@
       "model": {
         "meshes": [
           {
-            "shape": "sphere",
+            "resource": "do_crushed.obj",
             "position": [
               0,
               0,
               0
             ],
             "scale": [
-              0.3,
-              0.13,
-              0.3
+              1,
+              1,
+              1
             ],
             "color": [
               0.792,
@@ -151,16 +151,16 @@
       "model": {
         "meshes": [
           {
-            "shape": "sphere",
+            "resource": "do_pellet.obj",
             "position": [
               0,
               0,
               0
             ],
             "scale": [
-              0.22,
-              0.22,
-              0.22
+              1,
+              1,
+              1
             ],
             "color": [
               0.9,
@@ -179,16 +179,16 @@
       "model": {
         "meshes": [
           {
-            "shape": "sphere",
+            "resource": "do_ore_c.obj",
             "position": [
               0,
               0,
               0
             ],
             "scale": [
-              0.28,
-              0.24,
-              0.28
+              1,
+              1,
+              1
             ],
             "color": [
               0.62,
@@ -207,16 +207,16 @@
       "model": {
         "meshes": [
           {
-            "shape": "sphere",
+            "resource": "do_crushed.obj",
             "position": [
               0,
               0,
               0
             ],
             "scale": [
-              0.3,
-              0.13,
-              0.3
+              1,
+              1,
+              1
             ],
             "color": [
               0.682,
@@ -235,16 +235,16 @@
       "model": {
         "meshes": [
           {
-            "shape": "sphere",
+            "resource": "do_pellet.obj",
             "position": [
               0,
               0,
               0
             ],
             "scale": [
-              0.22,
-              0.22,
-              0.22
+              1,
+              1,
+              1
             ],
             "color": [
               0.775,
@@ -263,16 +263,16 @@
       "model": {
         "meshes": [
           {
-            "shape": "sphere",
+            "resource": "do_ore_d.obj",
             "position": [
               0,
               0,
               0
             ],
             "scale": [
-              0.28,
-              0.24,
-              0.28
+              1,
+              1,
+              1
             ],
             "color": [
               0.85,
@@ -291,16 +291,16 @@
       "model": {
         "meshes": [
           {
-            "shape": "sphere",
+            "resource": "do_crushed.obj",
             "position": [
               0,
               0,
               0
             ],
             "scale": [
-              0.3,
-              0.13,
-              0.3
+              1,
+              1,
+              1
             ],
             "color": [
               0.935,
@@ -319,16 +319,16 @@
       "model": {
         "meshes": [
           {
-            "shape": "sphere",
+            "resource": "do_pellet.obj",
             "position": [
               0,
               0,
               0
             ],
             "scale": [
-              0.22,
-              0.22,
-              0.22
+              1,
+              1,
+              1
             ],
             "color": [
               1.0,
@@ -347,16 +347,16 @@
       "model": {
         "meshes": [
           {
-            "shape": "sphere",
+            "resource": "do_slag.obj",
             "position": [
               0,
               0,
               0
             ],
             "scale": [
-              0.26,
-              0.18,
-              0.26
+              1,
+              1,
+              1
             ],
             "color": [
               0.32,
@@ -398,16 +398,16 @@
         "fitInteraction": true,
         "meshes": [
           {
-            "shape": "cube",
+            "resource": "do_crusher_body.obj",
             "position": [
               0,
-              0.4,
+              0,
               0
             ],
             "scale": [
-              0.9,
-              0.8,
-              0.8
+              1,
+              1,
+              1
             ],
             "color": [
               0.3,
@@ -416,39 +416,16 @@
             ]
           },
           {
-            "shape": "cylinder",
+            "resource": "do_crusher_hopper.obj",
             "position": [
               0,
-              0.85,
+              0,
               0
             ],
             "scale": [
-              0.5,
-              0.12,
-              0.5
-            ],
-            "color": [
-              0.62,
-              0.62,
-              0.64
-            ],
-            "rotation": [
-              0,
-              0,
-              90
-            ]
-          },
-          {
-            "shape": "cube",
-            "position": [
-              0,
-              0.98,
-              0
-            ],
-            "scale": [
-              0.5,
-              0.2,
-              0.5
+              1,
+              1,
+              1
             ],
             "color": [
               0.86,
@@ -457,16 +434,34 @@
             ]
           },
           {
-            "shape": "cube",
+            "resource": "do_crusher_roller.obj",
             "position": [
               0,
-              0.4,
-              0.41
+              0,
+              0
             ],
             "scale": [
-              0.7,
-              0.12,
-              0.02
+              1,
+              1,
+              1
+            ],
+            "color": [
+              0.62,
+              0.62,
+              0.64
+            ]
+          },
+          {
+            "resource": "do_crusher_accent.obj",
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
             ],
             "color": [
               1.0,
@@ -511,16 +506,16 @@
         "fitInteraction": true,
         "meshes": [
           {
-            "shape": "cube",
+            "resource": "do_concentrator_body.obj",
             "position": [
               0,
-              0.15,
+              0,
               0
             ],
             "scale": [
-              0.9,
-              0.3,
-              0.8
+              1,
+              1,
+              1
             ],
             "color": [
               0.3,
@@ -529,16 +524,34 @@
             ]
           },
           {
-            "shape": "cylinder",
+            "resource": "do_concentrator_funnel.obj",
             "position": [
               0,
-              0.7,
+              0,
               0
             ],
             "scale": [
-              0.6,
-              0.25,
-              0.6
+              1,
+              1,
+              1
+            ],
+            "color": [
+              0.62,
+              0.62,
+              0.64
+            ]
+          },
+          {
+            "resource": "do_concentrator_tank.obj",
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
             ],
             "color": [
               0.86,
@@ -547,16 +560,16 @@
             ]
           },
           {
-            "shape": "cylinder",
+            "resource": "do_concentrator_ring.obj",
             "position": [
               0,
-              0.55,
+              0,
               0
             ],
             "scale": [
-              0.62,
-              0.04,
-              0.62
+              1,
+              1,
+              1
             ],
             "color": [
               1.0,
@@ -565,16 +578,16 @@
             ]
           },
           {
-            "shape": "cylinder",
+            "resource": "do_concentrator_pipe.obj",
             "position": [
-              0.38,
-              0.5,
+              0,
+              0,
               0
             ],
             "scale": [
-              0.07,
-              0.22,
-              0.07
+              1,
+              1,
+              1
             ],
             "color": [
               0.62,
@@ -620,16 +633,16 @@
         "fitInteraction": true,
         "meshes": [
           {
-            "shape": "cube",
+            "resource": "do_furnace_body.obj",
             "position": [
               0,
-              0.45,
+              0,
               0
             ],
             "scale": [
-              0.9,
-              0.9,
-              0.8
+              1,
+              1,
+              1
             ],
             "color": [
               0.3,
@@ -638,52 +651,16 @@
             ]
           },
           {
-            "shape": "cylinder",
+            "resource": "do_furnace_door.obj",
             "position": [
-              0.25,
-              1.05,
+              0,
+              0,
               0
             ],
             "scale": [
-              0.15,
-              0.15,
-              0.15
-            ],
-            "color": [
-              0.62,
-              0.62,
-              0.64
-            ]
-          },
-          {
-            "shape": "cube",
-            "position": [
-              0,
-              0.3,
-              0.41
-            ],
-            "scale": [
-              0.4,
-              0.25,
-              0.03
-            ],
-            "color": [
-              1.0,
-              0.54,
-              0.24
-            ]
-          },
-          {
-            "shape": "cube",
-            "position": [
-              0,
-              0.3,
-              0.4
-            ],
-            "scale": [
-              0.55,
-              0.4,
-              0.02
+              1,
+              1,
+              1
             ],
             "color": [
               0.86,
@@ -692,21 +669,57 @@
             ]
           },
           {
-            "shape": "cube",
+            "resource": "do_furnace_fire.obj",
             "position": [
               0,
-              0.85,
-              0.41
+              0,
+              0
             ],
             "scale": [
-              0.6,
-              0.1,
-              0.02
+              1,
+              1,
+              1
             ],
             "color": [
               1.0,
-              0.89,
+              0.72,
               0.25
+            ]
+          },
+          {
+            "resource": "do_furnace_chimney.obj",
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "color": [
+              0.62,
+              0.62,
+              0.64
+            ]
+          },
+          {
+            "resource": "do_furnace_cap.obj",
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "color": [
+              0.3,
+              0.3,
+              0.32
             ]
           }
         ]
@@ -746,16 +759,16 @@
         "fitInteraction": true,
         "meshes": [
           {
-            "shape": "cube",
+            "resource": "do_prospector_body.obj",
             "position": [
               0,
-              0.12,
+              0,
               0
             ],
             "scale": [
-              0.5,
-              0.24,
-              0.5
+              1,
+              1,
+              1
             ],
             "color": [
               0.3,
@@ -764,16 +777,16 @@
             ]
           },
           {
-            "shape": "cylinder",
+            "resource": "do_prospector_mast.obj",
             "position": [
               0,
-              0.42,
+              0,
               0
             ],
             "scale": [
-              0.05,
-              0.2,
-              0.05
+              1,
+              1,
+              1
             ],
             "color": [
               0.62,
@@ -782,16 +795,16 @@
             ]
           },
           {
-            "shape": "sphere",
+            "resource": "do_prospector_dish.obj",
             "position": [
               0,
-              0.62,
+              0,
               0
             ],
             "scale": [
-              0.34,
-              0.12,
-              0.34
+              1,
+              1,
+              1
             ],
             "color": [
               0.86,
@@ -800,16 +813,16 @@
             ]
           },
           {
-            "shape": "sphere",
+            "resource": "do_prospector_light.obj",
             "position": [
               0,
-              0.72,
+              0,
               0
             ],
             "scale": [
-              0.08,
-              0.08,
-              0.08
+              1,
+              1,
+              1
             ],
             "color": [
               1.0,

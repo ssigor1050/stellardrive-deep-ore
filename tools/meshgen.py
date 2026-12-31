@@ -177,7 +177,7 @@ def build():
     # Crusher: body, hopper on top, one roller showing, an orange stripe.
     made.append(write("do_crusher_body.obj", box(0.9, 0.8, 0.8, (0, 0.4, 0))))
     made.append(write("do_crusher_hopper.obj", cylinder(0.28, 0.3, (0, 0.95, 0), segments=4, top=0.42)))
-    made.append(write("do_crusher_roller.obj", cylinder(0.2, 0.84, (0, 0.62, 0.42), segments=14, axis="x")))
+    made.append(write("do_spin_x_roller.obj", cylinder(0.2, 0.84, (0, 0.62, 0.42), segments=14, axis="x")))
     made.append(write("do_crusher_accent.obj", box(0.7, 0.12, 0.03, (0, 0.28, 0.41))))
 
     # Concentrator: base, funnel, tank, ring, side pipe.
@@ -186,11 +186,15 @@ def build():
     made.append(write("do_concentrator_tank.obj", cylinder(0.34, 0.55, (0, 0.82, 0), segments=16)))
     made.append(write("do_concentrator_ring.obj", cylinder(0.36, 0.05, (0, 0.62, 0), segments=16)))
     made.append(write("do_concentrator_pipe.obj", cylinder(0.06, 0.6, (0.4, 0.45, 0), segments=8)))
+    stirrer = (cylinder(0.035, 0.24, (0, 1.2, 0), segments=8)
+               + box(0.36, 0.03, 0.06, (0, 1.3, 0))
+               + box(0.06, 0.03, 0.36, (0, 1.3, 0)))
+    made.append(write("do_spin_y_stirrer.obj", stirrer))
 
     # Furnace: body, door, fire, chimney, cap.
     made.append(write("do_furnace_body.obj", box(0.9, 0.9, 0.8, (0, 0.45, 0))))
     made.append(write("do_furnace_door.obj", box(0.56, 0.42, 0.04, (0, 0.35, 0.41))))
-    made.append(write("do_furnace_fire.obj", box(0.4, 0.26, 0.02, (0, 0.33, 0.44))))
+    made.append(write("do_fire_glow.obj", box(0.4, 0.26, 0.02, (0, 0.33, 0.44))))
     made.append(write("do_furnace_chimney.obj", cylinder(0.12, 0.55, (-0.25, 1.15, 0), segments=12)))
     made.append(write("do_furnace_cap.obj", cylinder(0.16, 0.06, (-0.25, 1.44, 0), segments=12)))
 
@@ -198,7 +202,14 @@ def build():
     made.append(write("do_prospector_body.obj", box(0.5, 0.24, 0.5, (0, 0.12, 0))))
     made.append(write("do_prospector_mast.obj", cylinder(0.04, 0.36, (0, 0.42, 0), segments=8)))
     made.append(write("do_prospector_dish.obj", cylinder(0.3, 0.12, (0, 0.62, 0), segments=14, top=0.12)))
-    made.append(write("do_prospector_light.obj", rock(0.055, 9, levels=1, rough=0.05, at=(0, 0.72, 0))))
+    made.append(write("do_lamp_beacon.obj", rock(0.055, 9, levels=1, rough=0.05, at=(0, 0.72, 0))))
+
+    # Extractor: base, tower, head, a turning bit, and a stripe. The three marks share the model.
+    made.append(write("do_extractor_body.obj", box(0.8, 0.45, 0.8, (0, 0.225, 0))))
+    made.append(write("do_extractor_tower.obj", box(0.22, 1.0, 0.22, (0, 0.95, 0))))
+    made.append(write("do_extractor_head.obj", box(0.5, 0.22, 0.36, (0, 1.5, 0.06))))
+    made.append(write("do_spin_y_bit.obj", cylinder(0.03, 0.5, (0, 1.12, 0.28), segments=6, top=0.11)))
+    made.append(write("do_extractor_accent.obj", box(0.6, 0.1, 0.03, (0, 0.3, 0.4))))
 
     for path, faces, verts in made:
         print("%-34s %5d faces %6d verts" % (os.path.basename(path), faces, verts))

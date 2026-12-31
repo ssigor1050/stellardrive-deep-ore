@@ -14,5 +14,7 @@
     <Compile Include="../src/OreCatalog.cs" />
     <Compile Include="../src/Richness.cs" />
     <Compile Include="../src/Recipes.cs" />
+    <Compile Include="../src/Extraction.cs" />
+    <Compile Include="../src/ModelList.cs" />
   </ItemGroup>
 </Project>

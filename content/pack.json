@@ -1,7 +1,7 @@
 {
   "id": "stellardrive.deepore",
   "name": "Deep Ore",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "items": [
     {
       "id": 27200,
@@ -434,7 +434,7 @@
             ]
           },
           {
-            "resource": "do_crusher_roller.obj",
+            "resource": "do_spin_x_roller.obj",
             "position": [
               0,
               0,
@@ -594,6 +594,24 @@
               0.62,
               0.64
             ]
+          },
+          {
+            "resource": "do_spin_y_stirrer.obj",
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "color": [
+              1.0,
+              0.54,
+              0.24
+            ]
           }
         ]
       },
@@ -669,7 +687,7 @@
             ]
           },
           {
-            "resource": "do_furnace_fire.obj",
+            "resource": "do_fire_glow.obj",
             "position": [
               0,
               0,
@@ -813,7 +831,7 @@
             ]
           },
           {
-            "resource": "do_prospector_light.obj",
+            "resource": "do_lamp_beacon.obj",
             "position": [
               0,
               0,
@@ -837,6 +855,386 @@
         "103": 5
       },
       "behaviour": "do_prospector"
+    },
+    {
+      "id": 27254,
+      "asset": "DOExtractorI",
+      "label": "Extractor MK I",
+      "description": "Digs ore out of the rocks around it and puts it in the chest beside it. Bites iron and copper. A rock holds less after every bite, so nothing is lost if you switch it off.",
+      "donor": "StorageChest",
+      "state": "StorageState",
+      "menu": "config",
+      "buildTab": "Factory",
+      "buildRow": 3,
+      "mass": 120,
+      "snapping": "PreciseOnAny",
+      "bounds": {
+        "center": [
+          0,
+          0.9,
+          0
+        ],
+        "size": [
+          0.9,
+          1.8,
+          0.9
+        ]
+      },
+      "visual": {
+        "clearDonor": true,
+        "fitInteraction": true,
+        "meshes": [
+          {
+            "resource": "do_extractor_body.obj",
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "color": [
+              0.3,
+              0.3,
+              0.32
+            ]
+          },
+          {
+            "resource": "do_extractor_tower.obj",
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "color": [
+              0.62,
+              0.62,
+              0.64
+            ]
+          },
+          {
+            "resource": "do_extractor_head.obj",
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "color": [
+              0.86,
+              0.86,
+              0.86
+            ]
+          },
+          {
+            "resource": "do_spin_y_bit.obj",
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "color": [
+              0.62,
+              0.62,
+              0.64
+            ]
+          },
+          {
+            "resource": "do_extractor_accent.obj",
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "color": [
+              1.0,
+              0.54,
+              0.24
+            ]
+          }
+        ]
+      },
+      "cost": {
+        "110": 20,
+        "103": 4
+      },
+      "behaviour": "do_extractor"
+    },
+    {
+      "id": 27255,
+      "asset": "DOExtractorII",
+      "label": "Extractor MK II",
+      "description": "Faster bits that also bite bauxite. Same reach as MK I, one ore every two and a half seconds.",
+      "donor": "StorageChest",
+      "state": "StorageState",
+      "menu": "config",
+      "buildTab": "Factory",
+      "buildRow": 4,
+      "mass": 150,
+      "snapping": "PreciseOnAny",
+      "bounds": {
+        "center": [
+          0,
+          0.9,
+          0
+        ],
+        "size": [
+          0.9,
+          1.8,
+          0.9
+        ]
+      },
+      "visual": {
+        "clearDonor": true,
+        "fitInteraction": true,
+        "meshes": [
+          {
+            "resource": "do_extractor_body.obj",
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "color": [
+              0.3,
+              0.3,
+              0.32
+            ]
+          },
+          {
+            "resource": "do_extractor_tower.obj",
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "color": [
+              0.62,
+              0.62,
+              0.64
+            ]
+          },
+          {
+            "resource": "do_extractor_head.obj",
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "color": [
+              0.86,
+              0.86,
+              0.86
+            ]
+          },
+          {
+            "resource": "do_spin_y_bit.obj",
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "color": [
+              0.62,
+              0.62,
+              0.64
+            ]
+          },
+          {
+            "resource": "do_extractor_accent.obj",
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "color": [
+              1.0,
+              0.89,
+              0.25
+            ]
+          }
+        ]
+      },
+      "cost": {
+        "110": 30,
+        "103": 8,
+        "101": 10
+      },
+      "behaviour": "do_extractor"
+    },
+    {
+      "id": 27256,
+      "asset": "DOExtractorIII",
+      "label": "Extractor MK III",
+      "description": "Hardened bits that bite quartz, and two ore at a time. The fastest way to feed a crusher without mining by hand.",
+      "donor": "StorageChest",
+      "state": "StorageState",
+      "menu": "config",
+      "buildTab": "Factory",
+      "buildRow": 5,
+      "mass": 180,
+      "snapping": "PreciseOnAny",
+      "bounds": {
+        "center": [
+          0,
+          0.9,
+          0
+        ],
+        "size": [
+          0.9,
+          1.8,
+          0.9
+        ]
+      },
+      "visual": {
+        "clearDonor": true,
+        "fitInteraction": true,
+        "meshes": [
+          {
+            "resource": "do_extractor_body.obj",
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "color": [
+              0.3,
+              0.3,
+              0.32
+            ]
+          },
+          {
+            "resource": "do_extractor_tower.obj",
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "color": [
+              0.62,
+              0.62,
+              0.64
+            ]
+          },
+          {
+            "resource": "do_extractor_head.obj",
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "color": [
+              0.86,
+              0.86,
+              0.86
+            ]
+          },
+          {
+            "resource": "do_spin_y_bit.obj",
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "color": [
+              1.0,
+              0.54,
+              0.24
+            ]
+          },
+          {
+            "resource": "do_extractor_accent.obj",
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "color": [
+              1.0,
+              0.89,
+              0.25
+            ]
+          }
+        ]
+      },
+      "cost": {
+        "101": 25,
+        "102": 10,
+        "103": 12
+      },
+      "behaviour": "do_extractor"
     }
   ],
   "research": [
@@ -906,6 +1304,26 @@
       "cost": {
         "110": 20,
         "103": 5
+      }
+    },
+    {
+      "id": 27267,
+      "name": "Extraction",
+      "position": [
+        8,
+        1
+      ],
+      "requires": [
+        27262
+      ],
+      "parts": [
+        "DOExtractorI",
+        "DOExtractorII",
+        "DOExtractorIII"
+      ],
+      "cost": {
+        "101": 30,
+        "103": 10
       }
     }
   ]

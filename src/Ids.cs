@@ -19,8 +19,10 @@ namespace DeepOre
         public const uint Slag = 27230;
 
         public const ushort CrusherPart = 27250, ConcentratorPart = 27251, FurnacePart = 27252, ProspectorPart = 27253;
+        public const ushort ExtractorPartI = 27254, ExtractorPartII = 27255, ExtractorPartIII = 27256;
 
         public const ushort GeologyResearch = 27260, CrushingResearch = 27261, ConcentrationResearch = 27262,
-                            SmeltingResearch = 27263, FluxResearch = 27264, SlagResearch = 27265, ProspectingResearch = 27266;
+                            SmeltingResearch = 27263, FluxResearch = 27264, SlagResearch = 27265, ProspectingResearch = 27266,
+                            ExtractionResearch = 27267;
     }
 }

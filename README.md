@@ -29,6 +29,20 @@ The **Prospector** lists the rocks within 80 m, what each holds and how far away
 
 A machine needs no pipes: put a chest or a silo right next to it, drop ore in the chest, and the machine pulls what it needs and hands the result back. Open the machine to see what it is doing and what it can make.
 
+The parts move while they work: the crusher's roller turns, the concentrator's stirrer turns, the furnace's firebox glows and flickers, and the prospector's lamp pulses. Nothing to switch on, it follows the machine.
+
+## The extractor
+
+Mining by hand is still the honest way, but a ship parked on a field can leave the digging to a machine. The **Extractor** stands on a hull, reaches 8 m, and bites ore out of the rocks around it into the chest beside it.
+
+| Mark | Speed | Bites |
+|---|---|---|
+| MK I | 1 ore every 4 s | iron, copper |
+| MK II | 1 ore every 2.5 s | iron, copper, bauxite |
+| MK III | 2 ore every 1.5 s | iron, copper, bauxite, quartz |
+
+A rock holds less after every bite, so switching the machine off and finishing by hand still gives you what is left. The rock is taken out of the world once the last ore leaves it. The extractor does not care what the ore is worth, it never takes metal, and it never touches a rock that is already empty.
+
 ## Research
 
 | Research | Needs | Unlocks |
@@ -37,6 +51,7 @@ A machine needs no pipes: put a chest or a silo right next to it, drop ore in th
 | Smelting | Crushing | Furnace |
 | Concentration | Smelting | Concentrator |
 | Geology | nothing | Prospector |
+| Extraction | Concentration | Extractor MK I, MK II, MK III |
 
 The first two cost only wood, glass and shard, so the chain can start before you have any metal.
 
@@ -50,7 +65,7 @@ Every player in a multiplayer game needs the same version, and the host needs th
 
 ## Settings
 
-The mod page in the SDModKit menu shows what it did to the rocks, what it left alone, and the full recipe list.
+The mod page in the SDModKit menu shows what it did to the rocks, what it left alone, and the full recipe list. An extractor's own page shows its mark, its reach, its speed, and which ore it cannot bite yet.
 
 - `World / OreDrops` turns the ore drops off and leaves the game exactly as it was.
 - `Diagnostics / VerboseLog` writes every change to the log.

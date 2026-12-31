@@ -23,6 +23,8 @@ namespace DeepOre.Tests
             CheckRecipes();
             CheckYields();
             CheckRichness();
+            CheckExtraction();
+            CheckPack();
             Report();
             return Failed.Count == 0 ? 0 : 1;
         }
@@ -170,6 +172,112 @@ namespace DeepOre.Tests
             Check("about a third are normal (" + normal.ToString("F1") + "%)", normal > 30 && normal < 40);
             Check("about an eighth are rich (" + rich.ToString("F1") + "%)", rich > 8 && rich < 16);
             Check("seams are rare (" + seam.ToString("F1") + "%)", seam > 1 && seam < 6);
+        }
+
+
+        private static void CheckExtraction()
+        {
+            Check("MK I reads from its name", Extraction.TierOf("DOExtractorI") == ExtractorTier.One);
+            Check("MK II reads from its name", Extraction.TierOf("DOExtractorII") == ExtractorTier.Two);
+            Check("MK III reads from its name", Extraction.TierOf("DOExtractorIII") == ExtractorTier.Three);
+            Check("a name without a mark is MK I", Extraction.TierOf("SomethingElse") == ExtractorTier.One);
+            Check("no name is MK I", Extraction.TierOf(null) == ExtractorTier.One);
+            Check("an empty name is MK I", Extraction.TierOf(string.Empty) == ExtractorTier.One);
+
+            Check("MK I is named", Extraction.NameOf(ExtractorTier.One) == "MK I");
+            Check("MK II is named", Extraction.NameOf(ExtractorTier.Two) == "MK II");
+            Check("MK III is named", Extraction.NameOf(ExtractorTier.Three) == "MK III");
+
+            Check("every tier digs", Extraction.SecondsPerOre(ExtractorTier.One) > 0f
+                                    && Extraction.SecondsPerOre(ExtractorTier.Two) > 0f
+                                    && Extraction.SecondsPerOre(ExtractorTier.Three) > 0f);
+            Check("MK II digs faster than MK I",
+                Extraction.SecondsPerOre(ExtractorTier.Two) < Extraction.SecondsPerOre(ExtractorTier.One));
+            Check("MK III digs faster than MK II",
+                Extraction.SecondsPerOre(ExtractorTier.Three) < Extraction.SecondsPerOre(ExtractorTier.Two));
+
+            Check("MK I takes one ore at a time", Extraction.OrePerTick(ExtractorTier.One) == 1);
+            Check("MK II takes one ore at a time", Extraction.OrePerTick(ExtractorTier.Two) == 1);
+            Check("MK III takes two ore at a time", Extraction.OrePerTick(ExtractorTier.Three) == 2);
+
+            foreach (ExtractorTier tier in Enum.GetValues(typeof(ExtractorTier)))
+            {
+                Check("MK " + tier + " bites iron", Extraction.CanMine(tier, Ids.IronOre));
+                Check("MK " + tier + " bites copper", Extraction.CanMine(tier, Ids.CopperOre));
+                Check("MK " + tier + " leaves plain metal alone", !Extraction.CanMine(tier, Ids.Iron));
+                Check("MK " + tier + " leaves slag alone", !Extraction.CanMine(tier, Ids.Slag));
+            }
+            Check("MK I cannot bite bauxite", !Extraction.CanMine(ExtractorTier.One, Ids.Bauxite));
+            Check("MK II bites bauxite", Extraction.CanMine(ExtractorTier.Two, Ids.Bauxite));
+            Check("MK II cannot bite quartz", !Extraction.CanMine(ExtractorTier.Two, Ids.Quartz));
+            Check("MK III bites quartz", Extraction.CanMine(ExtractorTier.Three, Ids.Quartz));
+
+            Check("a refusal says what to build", Extraction.Refusal(ExtractorTier.One, Ids.Bauxite) == "needs MK II");
+            Check("a quartz refusal says what to build", Extraction.Refusal(ExtractorTier.Two, Ids.Quartz) == "needs MK III");
+            Check("an ore nobody digs is refused", Extraction.Refusal(ExtractorTier.Three, Ids.Iron) == "not ore");
+
+            Check("the reach is short enough to be a machine", Extraction.Reach > 0f && Extraction.Reach <= 20f);
+
+            Check("MK I is our first extractor", Ids.ExtractorPartI == 27254);
+            Check("MK II is our second extractor", Ids.ExtractorPartII == 27255);
+            Check("MK III is our third extractor", Ids.ExtractorPartIII == 27256);
+            Check("extraction research has its own number", Ids.ExtractionResearch == 27267);
+        }
+
+        /// <summary>The parts file is what the game reads, so it is checked against the code.</summary>
+        private static void CheckPack()
+        {
+            string path = FindPack();
+            Check("the parts file is there", path != null);
+            if (path == null) return;
+
+            string text = System.IO.File.ReadAllText(path);
+            var pack = System.Text.Json.JsonDocument.Parse(text).RootElement;
+
+            var assets = new HashSet<string>();
+            var ids = new HashSet<int>();
+            var behaviours = new HashSet<string>();
+            foreach (System.Text.Json.JsonElement part in pack.GetProperty("parts").EnumerateArray())
+            {
+                string asset = part.GetProperty("asset").GetString();
+                assets.Add(asset);
+                Check("part " + asset + " has its own id", ids.Add(part.GetProperty("id").GetInt32()));
+                if (part.TryGetProperty("behaviour", out System.Text.Json.JsonElement behaviour))
+                    behaviours.Add(behaviour.GetString());
+            }
+
+            Check("the crusher is in the parts file", assets.Contains("DOCrusher"));
+            Check("the concentrator is in the parts file", assets.Contains("DOConcentrator"));
+            Check("the furnace is in the parts file", assets.Contains("DOFurnace"));
+            Check("the prospector is in the parts file", assets.Contains("DOProspector"));
+            Check("the three extractors are in the parts file",
+                assets.Contains("DOExtractorI") && assets.Contains("DOExtractorII") && assets.Contains("DOExtractorIII"));
+
+            Check("every part of ours has a behaviour", behaviours.Contains("do_crusher") && behaviours.Contains("do_concentrator")
+                && behaviours.Contains("do_furnace") && behaviours.Contains("do_prospector") && behaviours.Contains("do_extractor"));
+
+            foreach (string asset in ModelList.Assets)
+                Check("the model list knows " + asset + " is a part", assets.Contains(asset));
+            foreach (string asset in assets)
+                if (asset.StartsWith("DO", StringComparison.Ordinal))
+                    Check("the model list covers " + asset, Array.IndexOf(ModelList.Assets, asset) >= 0);
+
+            var research = new HashSet<string>();
+            foreach (System.Text.Json.JsonElement node in pack.GetProperty("research").EnumerateArray())
+                research.Add(node.GetProperty("name").GetString());
+            Check("extraction is researched", research.Contains("Extraction"));
+        }
+
+        private static string FindPack()
+        {
+            string folder = AppContext.BaseDirectory;
+            for (int i = 0; i < 8 && folder != null; i++)
+            {
+                string candidate = System.IO.Path.Combine(folder, "content", "pack.json");
+                if (System.IO.File.Exists(candidate)) return candidate;
+                folder = System.IO.Path.GetDirectoryName(folder);
+            }
+            return null;
         }
 
         private static void Report()

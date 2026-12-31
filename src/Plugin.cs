@@ -9,7 +9,7 @@ using SDModKit.Game;
 using SDModKit.UI;
 using UnityEngine;
 
-[assembly: MelonInfo(typeof(DeepOre.Plugin), "Deep Ore", "0.1.0", "ssigor1050", "https://github.com/ssigor1050/stellardrive-deep-ore")]
+[assembly: MelonInfo(typeof(DeepOre.Plugin), "Deep Ore", "0.2.0", "ssigor1050", "https://github.com/ssigor1050/stellardrive-deep-ore")]
 [assembly: MelonGame("CuriousOwlGames", "StellarDrive")]
 [assembly: MelonAdditionalDependencies("SDModKit")]
 
@@ -29,6 +29,7 @@ namespace DeepOre
                 ContentRegistry.Behaviour("do_concentrator", () => new Concentrator());
                 ContentRegistry.Behaviour("do_furnace", () => new Furnace());
                 ContentRegistry.Behaviour("do_prospector", () => new Prospector());
+                ContentRegistry.Behaviour("do_extractor", () => new Extractor());
 
                 ContentPack pack = ContentRegistry.LoadEmbedded(typeof(Plugin).Assembly, "DeepOre.pack.json");
                 ModKit.Register(new OreMod(), ConfigFile.For(Guid));
@@ -40,6 +41,17 @@ namespace DeepOre
             {
                 Log.Error("Deep Ore could not start, the game is left as it was: " + error);
             }
+        }
+
+        private float _nextDress;
+
+        /// <summary>The game can rebuild its part models, so the moving pieces are put back now and then.</summary>
+        public override void OnUpdate()
+        {
+            if (Time.unscaledTime < _nextDress) return;
+            _nextDress = Time.unscaledTime + 3f;
+            try { Models.Dress(); }
+            catch (Exception error) { Log.Warning("Deep Ore could not add the moving parts: " + error.Message); }
         }
     }
 

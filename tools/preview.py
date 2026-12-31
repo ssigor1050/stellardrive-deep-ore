@@ -17,6 +17,7 @@ MID = (0.62, 0.62, 0.64)
 LIGHT = (0.86, 0.86, 0.86)
 ACCENT = (1.00, 0.54, 0.24)
 FIRE = (1.00, 0.72, 0.25)
+YELLOW = (1.00, 0.89, 0.25)
 IRON = (0.55, 0.55, 0.58)
 COPPER = (0.72, 0.42, 0.22)
 BAUXITE = (0.62, 0.45, 0.35)
@@ -169,7 +170,7 @@ PARTS = {
     "crusher": [
         ("do_crusher_body.obj", DARK, 0, 0),
         ("do_crusher_hopper.obj", LIGHT, 0, 0),
-        ("do_crusher_roller.obj", MID, 0, 0),
+        ("do_spin_x_roller.obj", MID, 0, 0),
         ("do_crusher_accent.obj", ACCENT, 0, 0),
     ],
     "concentrator": [
@@ -178,11 +179,12 @@ PARTS = {
         ("do_concentrator_tank.obj", LIGHT, 0, 0),
         ("do_concentrator_ring.obj", ACCENT, 0, 0),
         ("do_concentrator_pipe.obj", MID, 0, 0),
+        ("do_spin_y_stirrer.obj", ACCENT, 0, 0),
     ],
     "furnace": [
         ("do_furnace_body.obj", DARK, 0, 0),
         ("do_furnace_door.obj", LIGHT, 0, 0),
-        ("do_furnace_fire.obj", FIRE, 0, 0),
+        ("do_fire_glow.obj", FIRE, 0, 0),
         ("do_furnace_chimney.obj", MID, 0, 0),
         ("do_furnace_cap.obj", DARK, 0, 0),
     ],
@@ -190,9 +192,19 @@ PARTS = {
         ("do_prospector_body.obj", DARK, 0, 0),
         ("do_prospector_mast.obj", MID, 0, 0),
         ("do_prospector_dish.obj", LIGHT, 0, 0),
-        ("do_prospector_light.obj", ACCENT, 0, 0),
+        ("do_lamp_beacon.obj", ACCENT, 0, 0),
+    ],
+    "extractor": [
+        ("do_extractor_body.obj", DARK, 0, 0),
+        ("do_extractor_tower.obj", MID, 0, 0),
+        ("do_extractor_head.obj", LIGHT, 0, 0),
+        ("do_spin_y_bit.obj", MID, 0, 0),
+        ("do_extractor_accent.obj", YELLOW, 0, 0),
     ],
 }
+
+
+SCALES = {"extractor": 105.0}
 
 
 def main():
@@ -206,7 +218,7 @@ def main():
         print(ascii_art(pixels))
 
     for name, scene in PARTS.items():
-        pixels = render(scene, 360, 320, scale=190.0)
+        pixels = render(scene, 360, 320, scale=SCALES.get(name, 190.0))
         png(pixels, os.path.join(OUT, "%s.png" % name))
         if show:
             print()

@@ -54,7 +54,7 @@ def build():
             "visual": {"clearDonor": True, "fitInteraction": True, "meshes": [
                 mesh("do_crusher_body.obj", DARK),
                 mesh("do_crusher_hopper.obj", LIGHT),
-                mesh("do_crusher_roller.obj", MID),
+                mesh("do_spin_x_roller.obj", MID),
                 mesh("do_crusher_accent.obj", ACCENT),
             ]},
             "cost": {"110": 30, "103": 5},
@@ -72,6 +72,7 @@ def build():
                 mesh("do_concentrator_tank.obj", LIGHT),
                 mesh("do_concentrator_ring.obj", ACCENT),
                 mesh("do_concentrator_pipe.obj", MID),
+                mesh("do_spin_y_stirrer.obj", ACCENT),
             ]},
             "cost": {"101": 30, "102": 10, "112": 10},
             "behaviour": "do_concentrator",
@@ -85,7 +86,7 @@ def build():
             "visual": {"clearDonor": True, "fitInteraction": True, "meshes": [
                 mesh("do_furnace_body.obj", DARK),
                 mesh("do_furnace_door.obj", LIGHT),
-                mesh("do_furnace_fire.obj", FIRE),
+                mesh("do_fire_glow.obj", FIRE),
                 mesh("do_furnace_chimney.obj", MID),
                 mesh("do_furnace_cap.obj", DARK),
             ]},
@@ -102,10 +103,58 @@ def build():
                 mesh("do_prospector_body.obj", DARK),
                 mesh("do_prospector_mast.obj", MID),
                 mesh("do_prospector_dish.obj", LIGHT),
-                mesh("do_prospector_light.obj", ACCENT),
+                mesh("do_lamp_beacon.obj", ACCENT),
             ]},
             "cost": {"110": 20, "103": 5},
             "behaviour": "do_prospector",
+        },
+        {
+            "id": 27254, "asset": "DOExtractorI", "label": "Extractor MK I",
+            "description": "Digs ore out of the rocks around it and puts it in the chest beside it. Bites iron and copper. A rock holds less after every bite, so nothing is lost if you switch it off.",
+            "donor": "StorageChest", "state": "StorageState", "menu": "config",
+            "buildTab": "Factory", "buildRow": 3, "mass": 120, "snapping": "PreciseOnAny",
+            "bounds": {"center": [0, 0.9, 0], "size": [0.9, 1.8, 0.9]},
+            "visual": {"clearDonor": True, "fitInteraction": True, "meshes": [
+                mesh("do_extractor_body.obj", DARK),
+                mesh("do_extractor_tower.obj", MID),
+                mesh("do_extractor_head.obj", LIGHT),
+                mesh("do_spin_y_bit.obj", MID),
+                mesh("do_extractor_accent.obj", ACCENT),
+            ]},
+            "cost": {"110": 20, "103": 4},
+            "behaviour": "do_extractor",
+        },
+        {
+            "id": 27255, "asset": "DOExtractorII", "label": "Extractor MK II",
+            "description": "Faster bits that also bite bauxite. Same reach as MK I, one ore every two and a half seconds.",
+            "donor": "StorageChest", "state": "StorageState", "menu": "config",
+            "buildTab": "Factory", "buildRow": 4, "mass": 150, "snapping": "PreciseOnAny",
+            "bounds": {"center": [0, 0.9, 0], "size": [0.9, 1.8, 0.9]},
+            "visual": {"clearDonor": True, "fitInteraction": True, "meshes": [
+                mesh("do_extractor_body.obj", DARK),
+                mesh("do_extractor_tower.obj", MID),
+                mesh("do_extractor_head.obj", LIGHT),
+                mesh("do_spin_y_bit.obj", MID),
+                mesh("do_extractor_accent.obj", YELLOW),
+            ]},
+            "cost": {"110": 30, "103": 8, "101": 10},
+            "behaviour": "do_extractor",
+        },
+        {
+            "id": 27256, "asset": "DOExtractorIII", "label": "Extractor MK III",
+            "description": "Hardened bits that bite quartz, and two ore at a time. The fastest way to feed a crusher without mining by hand.",
+            "donor": "StorageChest", "state": "StorageState", "menu": "config",
+            "buildTab": "Factory", "buildRow": 5, "mass": 180, "snapping": "PreciseOnAny",
+            "bounds": {"center": [0, 0.9, 0], "size": [0.9, 1.8, 0.9]},
+            "visual": {"clearDonor": True, "fitInteraction": True, "meshes": [
+                mesh("do_extractor_body.obj", DARK),
+                mesh("do_extractor_tower.obj", MID),
+                mesh("do_extractor_head.obj", LIGHT),
+                mesh("do_spin_y_bit.obj", ACCENT),
+                mesh("do_extractor_accent.obj", YELLOW),
+            ]},
+            "cost": {"101": 25, "102": 10, "103": 12},
+            "behaviour": "do_extractor",
         },
     ]
 
@@ -114,9 +163,10 @@ def build():
         {"id": 27263, "name": "Smelting", "position": [7, 1], "requires": [27261], "parts": ["DOFurnace"], "cost": {"110": 25, "102": 15}},
         {"id": 27262, "name": "Concentration", "position": [7, 2], "requires": [27263], "parts": ["DOConcentrator"], "cost": {"101": 30, "102": 10}},
         {"id": 27260, "name": "Geology", "position": [8, 0], "requires": [], "parts": ["DOProspector"], "cost": {"110": 20, "103": 5}},
+        {"id": 27267, "name": "Extraction", "position": [8, 1], "requires": [27262], "parts": ["DOExtractorI", "DOExtractorII", "DOExtractorIII"], "cost": {"101": 30, "103": 10}},
     ]
 
-    pack = {"id": "stellardrive.deepore", "name": "Deep Ore", "version": "0.1.0",
+    pack = {"id": "stellardrive.deepore", "name": "Deep Ore", "version": "0.2.0",
             "items": items, "parts": parts, "research": research}
     with open(PACK, "w") as handle:
         json.dump(pack, handle, indent=2)

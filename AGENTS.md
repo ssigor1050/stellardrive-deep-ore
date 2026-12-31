@@ -16,14 +16,20 @@ dotnet run -c Release --project tests
 ## Layout
 
 - `src/` — the mod. `Plugin.cs` registers behaviours and loads the pack, `Machine.cs` is the machine base, `Recipes.cs` is the whole chain, `RockDrops.cs` rewrites rock drops, `Slots.cs` reaches item slots.
+- `src/Rocks.cs` — the only place that touches rocks: type lookup, listing, amounts, and taking a rock out of the world. `RockDrops` and `Extractor` both go through it.
+- `src/Extractor.cs` + `src/Extraction.cs` — the digging machine and its pure tier rules. `ModelList.cs` lists the parts that carry a moving piece.
 - `content/pack.json` — items, parts and research. Embedded as `DeepOre.pack.json`.
 - `Mods/mod.json` — what the mod manager reads.
 - `tests/` — pure logic tests, no game needed.
 
 ## Numbers used by this mod
 
-- Items: 27200–27230. Parts: 27250–27253. Research: 27260–27266.
+- Items: 27200–27230. Parts: 27250–27256. Research: 27260–27267.
 - `material automation` owns 27100–27134, so stay out of that block.
+
+## Moving parts
+
+A mesh child of a part model is named after its `.obj` file, so the animation is chosen by name: `do_spin_x_`, `do_spin_y_`, `do_spin_z_` turn (the axis is in the name), `do_fire_` adds a flickering light, `do_lamp_` a pulsing one. `Models.Dress()` adds the component to the template; the game calls `SetContext` on each placed copy, and the piece reads the part's storage state to know when it is busy. Renaming a mesh means renaming it in `tools/meshgen.py`, `tools/pack.py`, `tools/preview.py` and `src/ModelList.cs` stays as is unless the part itself changes.
 
 ## Rules
 

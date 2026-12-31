@@ -1,0 +1,43 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Tests
+        run: dotnet run -c Release --project tests
+
+      - name: Reference assemblies
+        env:
+          REFS_URL: ${{ secrets.REFS_URL }}
+        run: |
+          if [ -z "$REFS_URL" ]; then
+            echo "::error::REFS_URL is not set. It must point at a zip holding StellarDrive_Data/Managed, MelonLoader/net35 and Mods/SDModKit.dll."
+            exit 1
+          fi
+          curl -sSL "$REFS_URL" -o refs.zip
+          mkdir -p refs && unzip -q refs.zip -d refs
+          echo "REFS=$PWD/refs" >> "$GITHUB_ENV"
+
+      - name: Build
+        run: |
+          dotnet build -c Release \
+            -p:Managed="$REFS/StellarDrive_Data/Managed" \
+            -p:MelonLoaderDir="$REFS/MelonLoader/net35" \
+            -p:SDModKitDll="$REFS/Mods/SDModKit.dll"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DeepOre
+          path: bin/Release/DeepOre.dll

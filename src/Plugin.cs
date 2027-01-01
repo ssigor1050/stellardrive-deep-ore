@@ -72,7 +72,7 @@ namespace DeepOre
         {
             _oreDrops = Config.Bind("World", "OreDrops", true, "Rocks give ore instead of finished metal.");
             _verbose = Config.Bind("Diagnostics", "VerboseLog", false, "Write what the mod does to the rocks into the log.");
-            _testItems = Config.Bind("Testing", "ItemsPerKind", 10, "How many of each item the test bench puts in a chest or a pocket.");
+            _testItems = Config.Bind("Testing", "Stacks", 4, "How many stacks of each item the test bench puts in a chest or a pocket.");
             _testOnLoad = Config.Bind("Testing", "ChestsOnLoad", true, "Build the test chests by themselves a few seconds after a world loads. A ship that already has chests is left alone.");
             AddPage("Deep Ore", Draw);
         }

@@ -13,6 +13,15 @@ dotnet run -c Release --project tests
 
 `GamePath` must contain `StellarDrive_Data/Managed` (game assemblies), `MelonLoader/net35` (MelonLoader and Harmony) and `Mods/SDModKit.dll`.
 
+A fresh workspace has none of that. In order:
+
+1. `apt-get install -y libicu-dev`, then `curl -sSL https://dot.net/v1/dotnet-install.sh | bash -s -- --channel 8.0 --install-dir $HOME/.dotnet --no-path`; run `dotnet` with `DOTNET_ROOT=$HOME/.dotnet DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1`.
+2. MelonLoader: `MelonLoader.x64.zip` from the v0.7.5 release; use its `net35` folder.
+3. SDModKit: `SDModKit.zip` from the v1.3.3 release; it holds `Mods/SDModKit.dll`.
+4. Game assemblies: they cannot be downloaded here. SteamCMD refuses the demo depot without a licence, and the assemblies are not redistributable. They live in the private repo `ssigor1050/stellardrive-refs` as a release asset `Managed.zip`, uploaded from the player's own install; fetch it with the push token and unpack it to `<GamePath>/StellarDrive_Data/Managed`.
+
+Without the game assemblies, `tests` still runs but the mod cannot compile. A syntax-only check is possible: parse every file in `src/` with Roslyn `CSharpSyntaxTree.ParseText` and fail on error diagnostics.
+
 ## Layout
 
 - `src/` — the mod. `Plugin.cs` registers behaviours and loads the pack, `Machine.cs` is the machine base, `Recipes.cs` is the whole chain, `RockDrops.cs` rewrites rock drops, `Slots.cs` reaches item slots.

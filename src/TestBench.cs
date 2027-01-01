@@ -20,7 +20,7 @@ namespace DeepOre
     internal static class TestBench
     {
         /// <summary>How many chests one press may add, so a mistake cannot bury the ship.</summary>
-        private const int MostChests = 24;
+        private const int MostChests = 40;
 
         public static string Report { get; private set; } = "not used yet";
 
@@ -84,20 +84,30 @@ namespace DeepOre
         /// <summary>The id sits behind whichever member the game chose, and is not always the width we expect.</summary>
         private static uint IdOf(object settings)
         {
+            return Number(settings, "id", "Id");
+        }
+
+        private static uint PartId(object part)
+        {
+            return Number(part, "Id", "id");
+        }
+
+        private static uint Number(object source, params string[] names)
+        {
+            if (source == null) return 0u;
             try
             {
-                Type type = settings.GetType();
-                object value = null;
-                PropertyInfo property = type.GetProperty("id", BindingFlags.Public | BindingFlags.Instance);
-                if (property != null) value = property.GetValue(settings);
-                else
+                Type type = source.GetType();
+                foreach (string name in names)
                 {
-                    FieldInfo field = type.GetField("id", BindingFlags.Public | BindingFlags.Instance);
-                    if (field != null) value = field.GetValue(settings);
+                    PropertyInfo property = type.GetProperty(name, BindingFlags.Public | BindingFlags.Instance);
+                    if (property != null) return Convert.ToUInt32(property.GetValue(source));
+                    FieldInfo field = type.GetField(name, BindingFlags.Public | BindingFlags.Instance);
+                    if (field != null) return Convert.ToUInt32(field.GetValue(source));
                 }
-                return value == null ? 0u : Convert.ToUInt32(value);
             }
-            catch { return 0u; }
+            catch { }
+            return 0u;
         }
 
         private static Type ItemType()
@@ -107,22 +117,22 @@ namespace DeepOre
             return list.IsGenericType ? list.GetGenericArguments()[0] : null;
         }
 
-        /// <summary>A chest per few items, each holding a stack of everything that fits.</summary>
-        public static void Chests(int perItem)
+        /// <summary>A chest per few items, each holding whole stacks of everything that fits.</summary>
+        public static void Chests(int stacks)
         {
-            Report = Build(perItem, false);
+            Report = Build(stacks, false);
         }
 
         /// <summary>The same, but a ship that already carries test chests is left alone, so reloading a world does not bury it.</summary>
-        public static void ChestsOnce(int perItem)
+        public static void ChestsOnce(int stacks)
         {
-            Report = Build(perItem, true);
+            Report = Build(stacks, true);
         }
 
         /// <summary>Everything into the player's pockets, for a world with no ship to put chests on.</summary>
-        public static void Pockets(int perItem)
+        public static void Pockets(int stacks)
         {
-            Report = Give(perItem);
+            Report = Give(stacks);
         }
 
         /// <summary>Marks this mod's research as done, so every machine can be built on the first day of a test world.</summary>
@@ -170,10 +180,10 @@ namespace DeepOre
             return "opened " + opened + " research nodes" + (already > 0 ? ", " + already + " were already open" : string.Empty);
         }
 
-        private static string Give(int perItem)
+        private static string Give(int stacks)
         {
             if (!GameRefs.IsServer) return "only the host can hand out items";
-            if (perItem <= 0) perItem = 1;
+            if (stacks <= 0) stacks = 1;
             List<uint> items = Items();
             if (items.Count == 0) return "could not read the item list: " + (_itemProblem ?? "unknown reason");
 
@@ -181,7 +191,7 @@ namespace DeepOre
             string first = null;
             foreach (uint item in items)
             {
-                int count = Mathf.Min(perItem, ItemMove.MaxStack(item));
+                int count = stacks * Mathf.Max(1, ItemMove.MaxStack(item));
                 if (PlayerAccess.TryGive(item, count, out string error)) given++;
                 else if (first == null) first = ItemCatalog.NameOf(item) + ": " + error;
             }
@@ -189,16 +199,16 @@ namespace DeepOre
                    + (first == null ? string.Empty : ", first refusal was " + first);
         }
 
-        private static string Build(int perItem, bool onlyIfEmpty)
+        private static string Build(int stacks, bool onlyIfEmpty)
         {
             if (!GameRefs.IsServer) return "only the host can build the test chests";
-            if (perItem <= 0) perItem = 1;
+            if (stacks <= 0) stacks = 1;
 
             List<uint> items = Items();
             if (items.Count == 0) return "could not read the item list: " + (_itemProblem ?? "unknown reason");
 
             PartSettings chest = Chest();
-            if (chest == null) return "the game has no storage part to copy; " + Give(perItem);
+            if (chest == null) return "the game has no storage part to copy; " + Give(stacks);
 
             IShipStateWrite ship = NearestShip(out Vector3 fromShip, out string why);
             if (ship == null) return why;
@@ -222,20 +232,26 @@ namespace DeepOre
             string problem = null;
             while (left.Count > 0 && made < MostChests)
             {
-                Vector3 at = player + forward * (1.4f + (made / 3) * 0.8f) + right * ((made % 3 - 1) * 0.8f);
+                Vector3 at = player + forward * (1.8f + (made / 4) * 1.2f) + right * ((made % 4 - 1.5f) * 1.2f);
+                HashSet<uint> before = Stocked(ship);
                 ushort id = Spawn(ship, chest, at, out problem);
-                if (id == 0) break;
+                if (id == 0) id = Appeared(ship, before);
+                if (id == 0)
+                {
+                    problem = problem ?? "the game made no part";
+                    break;
+                }
                 made++;
-                placed += Fill(ship, id, left, perItem);
+                placed += Fill(ship, id, left, stacks);
             }
 
             if (made == 0)
-                return "no chest could be placed (" + (problem ?? "unknown reason") + "); " + Give(perItem);
+                return "no chest could be placed (" + (problem ?? "unknown reason") + "); " + Give(stacks);
 
             int leftOver = left.Count;
             string report = "built " + made + " chest" + (made == 1 ? string.Empty : "s") + " in front of you, "
                             + placed + " items in them";
-            if (leftOver > 0) report += ", " + leftOver + " items did not fit";
+            if (leftOver > 0) report += ", " + leftOver + " items did not fit in " + MostChests + " chests";
             return report;
         }
 
@@ -263,14 +279,14 @@ namespace DeepOre
         }
 
         /// <summary>Puts as much of the queue into one chest as fits, and leaves the rest for the next one.</summary>
-        private static int Fill(IShipStateWrite ship, ushort chest, Queue<uint> left, int perItem)
+        private static int Fill(IShipStateWrite ship, ushort chest, Queue<uint> left, int stacks)
         {
             int placed = 0;
             int rounds = left.Count;
             for (int i = 0; i < rounds; i++)
             {
                 uint item = left.Dequeue();
-                int want = Mathf.Min(perItem, ItemMove.MaxStack(item));
+                int want = stacks * Mathf.Max(1, ItemMove.MaxStack(item));
                 if (want <= 0) continue;
                 int added = Slots.Add(ship, chest, item, want);
                 placed += added;
@@ -299,6 +315,38 @@ namespace DeepOre
                 problem = "placing a chest failed: " + (error.InnerException ?? error).Message;
                 return 0;
             }
+        }
+
+        /// <summary>The ids of the chests the ship already has, so a part that appears afterwards can be found.</summary>
+        private static HashSet<uint> Stocked(IShipStateWrite ship)
+        {
+            var ids = new HashSet<uint>();
+            try
+            {
+                foreach (object part in ship.GetAllStatefulParts<IStoragePart>())
+                {
+                    uint id = PartId(part);
+                    if (id != 0) ids.Add(id);
+                }
+            }
+            catch { }
+            return ids;
+        }
+
+        /// <summary>The chest that was not there a moment ago. The game sometimes places a part but reports no id.</summary>
+        private static ushort Appeared(IShipStateWrite ship, HashSet<uint> before)
+        {
+            ushort found = 0;
+            try
+            {
+                foreach (object part in ship.GetAllStatefulParts<IStoragePart>())
+                {
+                    uint id = PartId(part);
+                    if (id != 0 && !before.Contains(id)) found = (ushort)id;
+                }
+            }
+            catch { }
+            return found;
         }
 
         /// <summary>The ship closest to the player, which is the one the chests are built on.</summary>
